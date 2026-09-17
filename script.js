@@ -138,6 +138,9 @@ themeButton.addEventListener("click", () => {
 
 const bootTime = Date.now();
 
+const commandHistory = [];
+let historyIndex = -1;
+
 const fortunes = [
     "Um bom sysadmin nunca reinicia sem fazer backup antes.",
     "Existem 10 tipos de pessoas: as que entendem binário e as que não.",
@@ -320,6 +323,64 @@ function toggleHackerMode() {
         : "Modo hacker desativado.";
 }
 
+/* =========================
+   NOVOS COMANDOS
+========================= */
+
+function clearTerminal() {
+    const outputs = terminalContent.querySelectorAll(".terminal-output");
+    outputs.forEach(el => el.remove());
+    return null;
+}
+
+function showHistory() {
+    if (commandHistory.length === 0) return "Nenhum comando ainda.";
+    return commandHistory
+        .map((cmd, i) => `${i + 1}  ${cmd}`)
+        .join("\n");
+}
+
+function openFakeEditor(editorName) {
+    appendTerminalOutput(`Abrindo ${editorName}... (digite :q para sair)`);
+    terminalInput.dataset.trapped = editorName;
+    return null;
+}
+
+const devJokes = [
+    "Por que o programador foi ao médico? Porque ele tinha um vírus.",
+    "Existem 2 problemas difíceis em ciência da computação: cache invalidation, nomear coisas, e off-by-one errors.",
+    "Como o programador se afoga? No meio do array.",
+    "— Funciona na minha máquina.\n— Então vamos enviar sua máquina pra produção.",
+    "Um SQL entra num bar, vê duas tabelas e pergunta: 'posso fazer um JOIN com vocês?'",
+    "999,999 bugs no código, corrija um, agora são 1,000,001."
+];
+
+function tellJoke() {
+    return devJokes[Math.floor(Math.random() * devJokes.length)];
+}
+
+const trainArt = `      ====        ________                ___________
+  _D _|  |_______/        \\__I_I_____===__|_________|
+   |(_)---  |   H\\________/ |   |        =|___ ___|
+   /     |  |   H  |  |     |   |         ||_| |_||
+  |      |  |   H  |__--------------------| [___] |
+  | ________|___H__/__|_____/[][]~\\_______|       |
+  |/ |   |-----------I_____I [][] []  D   |=======|__`;
+
+function slAnimation() {
+    appendTerminalOutput(trainArt + "\n\n(você quis dizer 'ls'? 🚂)");
+    return null;
+}
+
+function diskUsage() {
+    return `Sistema de arquivos      Tam   Usado  Disp  Uso%  Montado em
+/dev/sda1                 25G    18G   5.8G   76%   /
+/dev/sda2                 512M   210M  278M   43%   /boot
+tmpfs                     2.0G   1.2M  2.0G    1%   /tmp
+/dev/homelab              1.0T   340G  620G   35%   /mnt/homelab
+café                      ∞      ∞     0      100%  /coracao`;
+}
+
 const terminalCommands = {
     help: `Comandos disponíveis:
   help                    - mostra esta mensagem
@@ -336,10 +397,16 @@ const terminalCommands = {
   tux                     - pinguim ASCII
   whoami                  - quem é o Pedro?
   ls                      - lista arquivos do site
+  sl                      - "errou o ls" (trenzinho ASCII)
   date                    - data e hora atual
   uptime                  - tempo desde que o site abriu
   ping <host>             - ping (simulado)
   cat readme.txt          - bio em formato readme
+  clear / cls             - limpa o terminal
+  history                 - mostra comandos digitados (↑ ↓ também navegam)
+  vim / nano              - abre um "editor" (digite :q pra sair)
+  joke                    - piada de programador aleatória
+  df / df -h              - espaço em disco (simulado)
   rm -rf /                - ...`,
     about: "phsystem v1.0 — um terminal falso feito com HTML, CSS e JS puro, por Pedro.",
     whoami: "Pedro",
@@ -359,7 +426,16 @@ const terminalCommands = {
     sudo: "Você não está no arquivo sudoers. Este incidente será reportado.",
     exit: "Este não é esse tipo de terminal 😉",
     "42": "A resposta para a vida, o universo e tudo mais.",
-    konami: "↑ ↑ ↓ ↓ ← → ← → B A — você desbloqueou nada, mas parabéns!"
+    konami: "↑ ↑ ↓ ↓ ← → ← → B A — você desbloqueou nada, mas parabéns!",
+    clear: () => clearTerminal(),
+    cls: () => clearTerminal(),
+    history: () => showHistory(),
+    vim: () => openFakeEditor("vim"),
+    nano: () => openFakeEditor("nano"),
+    joke: () => tellJoke(),
+    sl: () => slAnimation(),
+    "df -h": () => diskUsage(),
+    df: () => diskUsage()
 };
 
 function runCommand(raw) {
@@ -386,6 +462,28 @@ function runCommand(raw) {
 }
 
 terminalInput.addEventListener("keydown", event => {
+
+    if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (commandHistory.length === 0) return;
+        historyIndex = Math.max(0, (historyIndex === -1 ? commandHistory.length : historyIndex) - 1);
+        terminalInput.value = commandHistory[historyIndex];
+        return;
+    }
+
+    if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (historyIndex === -1) return;
+        historyIndex++;
+        if (historyIndex >= commandHistory.length) {
+            historyIndex = -1;
+            terminalInput.value = "";
+        } else {
+            terminalInput.value = commandHistory[historyIndex];
+        }
+        return;
+    }
+
     if (event.key !== "Enter") {
         return;
     }
@@ -394,6 +492,20 @@ terminalInput.addEventListener("keydown", event => {
     terminalInput.value = "";
 
     if (!command) {
+        return;
+    }
+
+    commandHistory.push(command);
+    historyIndex = -1;
+
+    if (terminalInput.dataset.trapped) {
+        appendTerminalOutput(`ph@system:~$ ${command}`);
+        if (command === ":q" || command === ":q!" || command === ":wq") {
+            appendTerminalOutput(`Saindo do ${terminalInput.dataset.trapped}... você sobreviveu 😅`);
+            delete terminalInput.dataset.trapped;
+        } else {
+            appendTerminalOutput(`-- MODO INSERÇÃO -- (psst, tenta ":q" pra sair)`);
+        }
         return;
     }
 
