@@ -1,258 +1,166 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PH</title>
-
-    <meta
-        name="description"
-        content="PH - Tecnologia, Linux, servidores e programação."
-    >
-
+    <title>PH – Tecnologia, Linux, servidores e programação</title>
+    <meta name="description" content="Portfólio e terminal interativo do Pedro. Tecnologia, Linux, servidores e programação.">
+    <meta name="keywords" content="PHP, Linux, servidores, programação, terminal, portfolio">
+    <meta name="theme-color" content="#1478ff">
+    <!-- Open Graph -->
+    <meta property="og:title" content="PH – Tecnologia, Linux, servidores e programação">
+    <meta property="og:description" content="Portfólio e terminal interativo do Pedro. Tecnologia, Linux, servidores e programação.">
+    <meta property="og:image" content="https://seusite.com/og-image.jpg">
+    <meta property="og:url" content="https://pedro8678.github.io/">
+    <meta property="og:type" content="website">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PH – Tecnologia, Linux, servidores e programação">
+    <meta name="twitter:description" content="Portfólio e terminal interativo do Pedro.">
+    <meta name="twitter:image" content="https://seusite.com/og-image.jpg">
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- JSON‑LD Person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pedro",
+      "url": "https://pedro8678.github.io/",
+      "sameAs": [
+        "https://github.com/Pedro8678",
+        "https://www.instagram.com/pedroo.hg0/",
+        "https://pedro8678.github.io/toolbox/"
+      ],
+      "description": "Desenvolvedor e entusiasta de tecnologia."
+    }
+    </script>
+    <!-- JSON‑LD WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://pedro8678.github.io/",
+      "name": "PH – Tecnologia, Linux, servidores e programação",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://pedro8678.github.io/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
 </head>
-
 <body>
+    <!-- Skip link for accessibility -->
+    <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- CARREGAMENTO INICIAL -->
-
+    <!-- Boot screen (loading) -->
     <div class="boot-screen" id="bootScreen" aria-live="polite">
-
         <div class="boot-log" id="bootLog">
             <span class="boot-cursor">_</span>
         </div>
-
     </div>
 
-    <!-- TERMINAL INTERATIVO -->
-
-    <div class="terminal-modal" id="terminalModal" aria-hidden="true">
-
-        <div class="terminal-window" role="dialog" aria-modal="true" aria-labelledby="terminalTitle">
-
+    <!-- Terminal modal -->
+    <div class="terminal-modal" id="terminalModal" role="dialog" aria-modal="true" aria-labelledby="terminalTitle" aria-hidden="true">
+        <div class="terminal-window" role="document" aria-modal="true" aria-labelledby="terminalTitle">
             <div class="terminal-header">
                 <div class="terminal-lights" aria-hidden="true">
                     <span class="terminal-light close-light"></span>
                     <span class="terminal-light minimize-light"></span>
                     <span class="terminal-light maximize-light"></span>
                 </div>
-
                 <span class="terminal-title" id="terminalTitle">ph@system:~</span>
-
-                <button class="terminal-close" id="terminalClose" aria-label="Fechar terminal">
+                <button class="terminal-close" id="terminalClose" aria-label="Fechar terminal" tabindex="0">
                     <i data-lucide="x"></i>
                 </button>
             </div>
-
             <div class="terminal-content" id="terminalContent">
                 <p>Bem-vindo ao PHSystem! Digite "help" para ver os comandos.</p>
                 <div class="terminal-prompt-line">
-                    <span class="terminal-prompt">ph@system:~$</span>
-                    <input
-                        class="terminal-input"
-                        id="terminalInput"
-                        type="text"
-                        autocomplete="off"
-                        spellcheck="false"
-                        aria-label="Comando do terminal"
-                    >
+                    <span class="terminal-prompt" tabindex="0">ph@system:~$</span>
+                    <input class="terminal-input" id="terminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="Comando do terminal" tabindex="0">
                 </div>
             </div>
-
         </div>
-
     </div>
 
-    <!-- Fundo animado -->
+    <!-- Canvas for particles -->
     <canvas id="particles"></canvas>
 
-    <div class="page">
-
-        <!-- BOTÕES SUPERIORES -->
-
+    <div class="page" id="main">
+        <!-- Top buttons -->
         <div class="top-buttons">
-
-            <button class="icon-button" id="codeButton">
+            <button class="icon-button" id="codeButton" tabindex="0" aria-label="Abrir terminal">
                 <i data-lucide="terminal"></i>
             </button>
-
-            <button class="icon-button" id="themeButton">
+            <button class="icon-button" id="themeButton" tabindex="0" aria-label="Alternar tema">
                 <i data-lucide="sun"></i>
             </button>
-
         </div>
 
-
-        <!-- PERFIL -->
-
+        <!-- Profile -->
         <header class="profile">
-
             <div class="avatar-wrapper">
-
-                <img
-                    src="https://i.pinimg.com/736x/6a/60/9a/6a609aac508e55e366d3bbe16b12c4d4.jpg"
-                    alt="Flow de Dados"
-                    class="avatar"
-                >
-
-                <span class="online"></span>
-
+                <img src="https://i.pinimg.com/736x/6a/60/9a/6a609aac508e55e366d3bbe16b12c4d4.jpg" alt="Flow de Dados" class="avatar" tabindex="0">
+                <span class="online" tabindex="0"></span>
             </div>
-
-            <h1>
-                PH<span></span>
-            </h1>
-
-            <div class="followers">
-
+            <h1>PH<span></span></h1>
+            <div class="followers" tabindex="0">
                 <i data-lucide="users"></i>
-
                 <span>1+ INSCRITOS</span>
-
             </div>
-
-            <p class="typing">
-                Servidores<span>|</span>
-            </p>
-
+            <p class="typing" tabindex="0">Servidores<span>|</span></p>
         </header>
 
+        <!-- Links -->
+        <section class="links" aria-labelledby="links-title">
+            <h2 id="links-title" class="section-header">ALGUNS LINKS IMPORTANTES...</h2>
 
-        <!-- LINKS -->
-
-        <section class="links">
-
-            <h2>
-                ALGUNS LINKS IMPORTANTES...
-            </h2>
-
-            <!-- TOOLBOX -->
-
-<a
-    href="https://pedro8678.github.io/toolbox/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="link-card"
->
-
-    <div class="link-icon toolbox">
-        <i data-lucide="wrench"></i>
-    </div>
-
-    <div class="link-info">
-
-        <strong>
-            Toolbox — Apps para PC
-        </strong>
-
-        <span>
-            Ferramentas essenciais que eu recomendo
-        </span>
-
-    </div>
-
-    <i
-        data-lucide="chevron-right"
-        class="arrow"
-    ></i>
-
-</a>
-
-            <!-- GITHUB -->
-
-            <a
-                href="https://github.com/Pedro8678"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
-            >
-
-                <div class="link-icon github">
-                    <i data-lucide="code-2"></i>
-                </div>
-
+            <!-- Toolbox -->
+            <a href="https://pedro8678.github.io/toolbox/" class="link-card" target="_blank" rel="noopener noreferrer" tabindex="0">
+                <div class="link-icon toolbox"><i data-lucide="wrench"></i></div>
                 <div class="link-info">
-
-                    <strong>
-                        GitHub com meus Rices e Maluquices
-                    </strong>
-
-                    <span>
-                        Confira meu GitHub em @Pedro
-                    </span>
-
+                    <strong>Toolbox — Apps para PC</strong>
+                    <span>Ferramentas essenciais que eu recomendo</span>
                 </div>
-
-                <i
-                    data-lucide="chevron-right"
-                    class="arrow"
-                ></i>
-
+                <i data-lucide="chevron-right" class="arrow"></i>
             </a>
 
-            <!-- INSTAGRAM -->
-
-            <a
-                href="https://www.instagram.com/pedroo.hg0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-card"
-            >
-
-                <div class="link-icon instagram">
-                    <i data-lucide="camera"></i>
-                </div>
-
+            <!-- GitHub -->
+            <a href="https://github.com/Pedro8678" class="link-card" target="_blank" rel="noopener noreferrer" tabindex="0">
+                <div class="link-icon github"><i data-lucide="code-2"></i></div>
                 <div class="link-info">
-
-                    <strong>
-                        Instagram
-                    </strong>
-
-                    <span>
-                        Siga minhas atualizações diárias
-                    </span>
-
+                    <strong>GitHub com meus Rices e Maluquices</strong>
+                    <span>Confira meu GitHub em @Pedro</span>
                 </div>
-
-                <i
-                    data-lucide="chevron-right"
-                    class="arrow"
-                ></i>
-
+                <i data-lucide="chevron-right" class="arrow"></i>
             </a>
 
-
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/pedroo.hg0/" class="link-card" target="_blank" rel="noopener noreferrer" tabindex="0">
+                <div class="link-icon instagram"><i data-lucide="camera"></i></div>
+                <div class="link-info">
+                    <strong>Instagram</strong>
+                    <span>Siga minhas atualizações diárias</span>
+                </div>
+                <i data-lucide="chevron-right" class="arrow"></i>
+            </a>
         </section>
 
-
-        <!-- RODAPÉ -->
-
+        <!-- Footer -->
         <footer>
-
             <div class="footer-line"></div>
-
-            <p>
-                © 2026 Flow de Dados
-            </p>
-
-            <span>
-                Feito com tecnologia e café ☕
-            </span>
-
+            <p>© 2026 Flow de Dados</p>
+            <span>Feito com tecnologia e café ☕</span>
         </footer>
-
     </div>
 
-
-    <script src="script.js"></script>
-
+    <!-- Particles script (deferred) -->
+    <script src="script.js" defer></script>
 </body>
-
 </html>
